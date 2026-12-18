@@ -5,9 +5,22 @@ NumPy, Pillow and Tkinter.
 
 ## Features
 
-- Load images from local files
-- Convert images into NumPy arrays
-- Save images to local files
+- Image loading and saving
+- Grayscale conversion
+- Brightness adjustment
+- Negative transformation
+- Binary thresholding
+- Sepia effect
+- Gaussian blur
+- Edge detection
+- Image sharpening
+- Clockwise rotation
+- Horizontal mirroring
+- Tkinter-based graphical user interface
+- Interactive image preview
+- Multiple filter application
+- Original image restoration
+- File selection and export
 
 ## Installation
 
