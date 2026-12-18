@@ -1,20 +1,29 @@
 from pathlib import Path
-from src.core.operations import load_image, save_image
+from src.core import operations as F
 
 
 def main():
-    image = load_image("examples/moon.png")
-
-    print("Image loaded successfully.")
-    print("Image shape:", image.shape)
-    print("Data type:", image.dtype)
-    print("First pixel:", image[0, 0])
+    image = F.load_image("examples/moon.png")
 
     Path("output").mkdir(exist_ok=True)
 
-    save_image(image, "output/test.png")
+    filters = {
+        "grayscale": F.grayscale(image),
+        "brightness": F.brightness(image, 70),
+        "darkness": F.brightness(image, -70),
+        "negative": F.negative(image),
+        "threshold": F.threshold(image),
+        "sepia": F.sepia(image),
+        "rotate": F.rotate(image),
+        "mirror": F.mirror(image),
+        "blur": F.blur(image),
+        "edge_detection": F.edge_detection(image),
+        "sharpen": F.sharpen(image),
+    }
 
-    print("Image saved successfully.")
+    for name, result in filters.items():
+        F.save_image(result, f"output/{name}.png")
+        print(f"{name} filter applied successfully.")
 
 
 if __name__ == "__main__":
